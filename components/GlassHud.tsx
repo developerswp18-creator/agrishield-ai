@@ -13,7 +13,7 @@ const TONE_TEXT: Record<Tone, string> = {
 };
 
 const PANEL_GLOW: Record<Tone, string> = {
-  neutral: "shadow-[0_10px_50px_rgba(0,0,0,0.5)]",
+  neutral: "border-white/15 shadow-[0_10px_50px_rgba(0,0,0,0.5)]",
   danger: "shadow-[0_0_60px_rgba(239,68,68,0.35),0_10px_50px_rgba(0,0,0,0.5)] border-red-400/30",
   emerald: "shadow-[0_0_60px_rgba(52,245,164,0.35),0_10px_50px_rgba(0,0,0,0.5)] border-emerald-300/30",
   gold: "shadow-[0_0_60px_rgba(251,191,36,0.25),0_10px_50px_rgba(0,0,0,0.5)] border-amber-300/25",
@@ -83,6 +83,7 @@ export default function GlassHud({ act }: { act: number }) {
           duration: 0.7,
           stagger: 0.14,
           ease: "power3.out",
+          clearProps: "opacity,transform,filter",
         },
       );
       gsap.fromTo(
@@ -99,7 +100,7 @@ export default function GlassHud({ act }: { act: number }) {
   return (
     <aside
       aria-live="polite"
-      className={`pointer-events-none absolute inset-x-3 bottom-3 z-30 rounded-2xl border border-white/15 bg-black/45 p-4 backdrop-blur-xl transition-shadow duration-700 sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-1/2 sm:w-[340px] sm:-translate-y-1/2 sm:p-5 ${PANEL_GLOW[data.tone]}`}
+      className={`pointer-events-none absolute inset-x-3 bottom-3 z-40 rounded-2xl border bg-black/45 p-4 backdrop-blur-xl transition-[box-shadow,border-color] duration-1000 ease-in-out sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-1/2 sm:w-[340px] sm:-translate-y-1/2 sm:p-5 ${PANEL_GLOW[data.tone]}`}
     >
       <div ref={bodyRef} key={act}>
         <div className="hud-head mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55 sm:text-[11px]">

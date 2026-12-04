@@ -29,19 +29,19 @@ export default function Captions({ act }: { act: number }) {
   return (
     <div
       ref={rootRef}
-      className="pointer-events-none absolute left-14 right-4 top-20 z-20 sm:bottom-10 sm:left-20 sm:right-auto sm:top-auto sm:max-w-md lg:max-w-xl"
+      className="pointer-events-none absolute left-14 right-4 top-24 z-20 sm:bottom-12 sm:left-12 sm:right-auto sm:top-auto sm:w-[45vw] sm:max-w-xl"
     >
-      <div className="relative min-h-[8rem]">
+      <div className="grid items-end">
         {ACTS.map((a, i) => (
           <div
             key={a.id}
-            className="caption absolute bottom-0 left-0 w-full sm:bottom-0"
+            className="caption col-start-1 row-start-1 w-full"
             style={{ opacity: 0, visibility: "hidden", transform: i === 0 ? undefined : "translateY(12px)" }}
           >
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-white/70 sm:text-xs">
               {a.kicker}
             </p>
-            <h2 className="text-2xl font-semibold leading-tight tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] sm:text-4xl lg:text-5xl">
+            <h2 className="text-balance text-2xl font-semibold leading-tight tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] sm:text-4xl lg:text-5xl">
               {a.title}
             </h2>
             <p className="mt-2 text-sm italic text-amber-200/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] sm:text-lg">

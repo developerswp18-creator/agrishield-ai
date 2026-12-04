@@ -73,7 +73,7 @@ export default function StoryStage() {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.6,
+          scrub: 0.8,
           onUpdate: (self) => {
             const p = self.progress;
             const next = Math.min(ACT_COUNT - 1, Math.floor(p * ACT_COUNT));
@@ -83,9 +83,21 @@ export default function StoryStage() {
           },
         },
       });
+      // Outgoing scene fades + settles back while the incoming one fades + settles in.
       fades.forEach((el, i) => {
         if (i === 0) return;
-        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3 }, i - 0.15);
+        const at = i - 0.2;
+        tl.fromTo(
+          el,
+          { opacity: 0, scale: 1.06 },
+          { opacity: 1, scale: 1, duration: 0.4, ease: "power2.inOut" },
+          at,
+        );
+        tl.to(
+          fades[i - 1],
+          { opacity: 0, scale: 0.97, duration: 0.4, ease: "power2.inOut" },
+          at,
+        );
       });
       tl.to({}, { duration: 0.0001 }, ACT_COUNT - 0.0001);
     }, container);
@@ -135,7 +147,9 @@ export default function StoryStage() {
           className="pointer-events-none absolute inset-0 z-[5] transition-opacity duration-1000"
           style={{ background: TINT[current.tone] }}
         />
-        <div className="pointer-events-none absolute inset-0 z-[6] bg-[linear-gradient(to_top,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0)_45%),linear-gradient(to_bottom,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%)]" />
+        <div className="pointer-events-none absolute inset-0 z-[6] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%)]" />
+        {/* Left text vignette */}
+        <div className="pointer-events-none absolute bottom-0 left-0 z-[7] h-[65%] w-full bg-gradient-to-t from-black/75 via-black/30 to-transparent [mask-image:linear-gradient(to_right,black_55%,transparent)] sm:w-[75%]" />
 
         <ParticleCanvas act={act} />
 
